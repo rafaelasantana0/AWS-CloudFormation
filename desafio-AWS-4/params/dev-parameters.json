@@ -1,0 +1,14 @@
+[
+{
+"ParameterKey": "Environment",
+"ParameterValue": "dev"
+},
+{
+"ParameterKey": "KeyName",
+"ParameterValue": ""
+},
+{
+"ParameterKey": "ImageId",
+"ParameterValue": "ami-1234567890abcdef0"
+}
+]

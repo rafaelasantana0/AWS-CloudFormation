@@ -1,0 +1,47 @@
+
+---
+
+## 📄 `infrastructure/template-main.yaml`
+```yaml
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Template principal - orquestra VPC, compute e storage
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, prod]
+  KeyName:
+    Type: String
+    Description: EC2 KeyPair name (ou vazio se usar SSM)
+  ImageId:
+    Type: String
+    Description: AMI ID da instância EC2
+
+Resources:
+  StorageStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: ./storage.yaml
+      Parameters:
+        Environment: !Ref Environment
+
+  VpcStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: ./vpc.yaml
+      Parameters:
+        Environment: !Ref Environment
+
+  ComputeStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: ./compute.yaml
+      Parameters:
+        Environment: !Ref Environment
+        KeyName: !Ref KeyName
+        ImageId: !Ref ImageId
+
+Outputs:
+  Environment:
+    Value: !Ref Environment
+    Description: Ambiente implantado
